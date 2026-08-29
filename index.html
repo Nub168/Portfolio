@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wei An — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15171b;
+    --surface:#1b1e23;
+    --surface-hi:#252a31;
+    --surface-lo:#0b0c0e;
+    --ink:#ece7da;
+    --ink-dim:#9a9488;
+    --accent:#c9a668;
+    --accent-soft:rgba(201,166,104,0.14);
+    --rule:rgba(201,166,104,0.22);
+    --radius:16px;
+    --serif:'Cormorant Garamond', serif;
+    --mono:'DM Mono', monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  ::selection{background:var(--accent-soft); color:var(--accent);}
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 1.75rem;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(21,23,27,0.92);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:960px;
+    margin:0 auto;
+    padding:1rem 1.75rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--mono);
+    font-size:0.9rem;
+    letter-spacing:0.12em;
+    color:var(--accent);
+    border:1px solid var(--rule);
+    padding:0.3rem 0.55rem;
+    border-radius:6px;
+  }
+  .nav-links{
+    display:flex;
+    gap:1.5rem;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    overflow-x:auto;
+  }
+  .nav-links a{white-space:nowrap; transition:color .2s ease;}
+  .nav-links a:hover{color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:6rem 1.75rem;
+    max-width:960px;
+    margin:0 auto;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 2.4rem,
+      var(--rule) 2.4rem,
+      var(--rule) calc(2.4rem + 1px)
+    );
+    -webkit-mask-image:linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+    mask-image:linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.82rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 1.1rem;
+    position:relative;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(3.2rem, 10vw, 6rem);
+    line-height:1;
+    margin:0 0 1.25rem;
+    position:relative;
+  }
+  .hero-line{
+    max-width:34rem;
+    color:var(--ink-dim);
+    font-size:1.05rem;
+    margin:0 0 2.5rem;
+    position:relative;
+  }
+  .scroll-cue{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--ink);
+    border-bottom:1px solid var(--accent);
+    padding-bottom:0.2rem;
+    width:fit-content;
+    position:relative;
+    transition:opacity .2s ease;
+  }
+  .scroll-cue:hover{opacity:0.7;}
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    padding:5.5rem 0;
+    max-width:960px;
+    margin:0 auto;
+    padding-left:1.75rem;
+    padding-right:1.75rem;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:0.9rem;
+    margin-bottom:2.5rem;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:1rem;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    letter-spacing:0.08em;
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1.9rem;
+    margin:0;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:3rem;
+  }
+  .about-text p{color:var(--ink-dim); margin:0 0 1.1rem;}
+  .about-text em{color:var(--ink); font-style:italic;}
+  .about-meta dl{
+    margin:0;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:0.6rem 1.2rem;
+    font-size:0.92rem;
+  }
+  .about-meta dt{
+    font-family:var(--mono);
+    color:var(--accent);
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    align-self:start;
+    padding-top:0.15rem;
+  }
+  .about-meta dd{margin:0; color:var(--ink-dim);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.25rem;
+  }
+  .skill-group{
+    background:var(--surface);
+    border-radius:var(--radius);
+    padding:1.6rem 1.5rem;
+    box-shadow:8px 8px 16px var(--surface-lo), -8px -8px 16px var(--surface-hi);
+  }
+  .skill-group h3{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--accent);
+    margin:0 0 1rem;
+  }
+  .skill-group ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:0.55rem;
+  }
+  .skill-group li{
+    font-size:0.95rem;
+    color:var(--ink);
+    padding-bottom:0.55rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .skill-group li:last-child{border-bottom:none; padding-bottom:0;}
+
+  /* ---------- WORK / CATALOGUE ---------- */
+  .catalogue{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1.25rem;
+    margin-bottom:2rem;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:var(--radius);
+    padding:1.6rem;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+  }
+  .card-number{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    margin:0 0 0.7rem;
+  }
+  .card h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0 0 0.6rem;
+  }
+  .card-desc{
+    color:var(--ink-dim);
+    font-size:0.92rem;
+    margin:0 0 1rem;
+  }
+  .card-tags{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--ink-dim);
+    letter-spacing:0.04em;
+    margin:0;
+  }
+  .github-link{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--ink);
+    border-bottom:1px solid var(--accent);
+    padding-bottom:0.15rem;
+    transition:opacity .2s ease;
+  }
+  .github-link:hover{opacity:0.7;}
+
+  /* ---------- CONTACT ---------- */
+  .colophon-line{
+    color:var(--ink-dim);
+    max-width:32rem;
+    margin:0 0 2rem;
+  }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.9rem;
+  }
+  .contact-links a{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    padding:0.65rem 1.1rem;
+    border:1px solid var(--rule);
+    border-radius:999px;
+    color:var(--ink);
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .contact-links a:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  footer.colophon{
+    border-top:1px solid var(--rule);
+    padding:2rem 1.75rem;
+    text-align:center;
+  }
+  footer.colophon p{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--ink-dim);
+    letter-spacing:0.04em;
+    margin:0;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr; gap:2rem;}
+    .skills-grid{grid-template-columns:1fr;}
+    .catalogue{grid-template-columns:1fr;}
+    .nav-links{gap:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">WA</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="top" class="hero">
+    <p class="eyebrow">Front-End Developer — Phnom Penh, Cambodia</p>
+    <h1>Wei An</h1>
+    <p class="hero-line">Year 3 Computer Science at Build Bright University — cataloguing a few years of interfaces, from lesson pages to full systems.</p>
+    <a href="#work" class="scroll-cue">Browse the catalogue ↓</a>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="section-head"><span class="tag">001</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I build interfaces for people who don't think about interfaces — lesson pages that make programming fundamentals click, a dashboard that turns a messy job search into six clear views, a system that tracks stock before it runs out.</p>
+        <p>Most of it starts in Figma and gets refused the moment it looks like a template. Some of it is <em>Khmer-first</em> — a loan calculator built end to end for Cambodian users, labels and all.</p>
+      </div>
+      <div class="about-meta">
+        <dl>
+          <dt>Based in</dt><dd>Phnom Penh, Cambodia</dd>
+          <dt>Studying</dt><dd>B.Sc. Computer Science, BBU — Year 3</dd>
+          <dt>Focus</dt><dd>Front-end dev, UI/UX, educational tools</dd>
+          <dt>Toolkit</dt><dd>Figma, VS Code</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head"><span class="tag">002</span><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages &amp; Frameworks</h3>
+        <ul>
+          <li>HTML / CSS / JavaScript</li>
+          <li>PHP</li>
+          <li>React</li>
+          <li>C#</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Design</h3>
+        <ul>
+          <li>Figma</li>
+          <li>UI / UX systems</li>
+          <li>Design tokens &amp; style guides</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Currently exploring</h3>
+        <ul>
+          <li>Three.js</li>
+          <li>Django</li>
+          <li>SQL Server</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <div class="section-head"><span class="tag">003</span><h2>Selected Work</h2></div>
+    <div class="catalogue">
+      <article class="card">
+        <p class="card-number">WA · 001</p>
+        <h3>ANZER</h3>
+        <p class="card-desc">A job-matching single-page dashboard — six views spanning discovery, AI-assisted matching, and a dark-academia portfolio view of its own.</p>
+        <p class="card-tags">HTML · CSS · JS</p>
+      </article>
+      <article class="card">
+        <p class="card-number">WA · 002</p>
+        <h3>Computer Shop Inventory</h3>
+        <p class="card-desc">A client-server inventory system built with a team — role-based login, stock tracking, and low-stock alerts.</p>
+        <p class="card-tags">C# · SQL Server · WinForms</p>
+      </article>
+      <article class="card">
+        <p class="card-number">WA · 003</p>
+        <h3>PHP Lesson App</h3>
+        <p class="card-desc">An educational site walking through programming fundamentals — variables, data types, databases — on a shared glassmorphic design system.</p>
+        <p class="card-tags">PHP · CSS · Glassmorphism</p>
+      </article>
+      <article class="card">
+        <p class="card-number">WA · 004</p>
+        <h3>Solar System Simulation</h3>
+        <p class="card-desc">An interactive 3D solar system with real astronomical data, Kepler orbits, procedural textures, and a mission-control aesthetic.</p>
+        <p class="card-tags">React · Three.js</p>
+      </article>
+      <article class="card">
+        <p class="card-number">WA · 005</p>
+        <h3>BooksHub</h3>
+        <p class="card-desc">A bookstore site that started in plain HTML/CSS/JS and was rebuilt as a multi-app Django project with a reusable navbar.</p>
+        <p class="card-tags">Django · Python · JS</p>
+      </article>
+      <article class="card">
+        <p class="card-number">WA · 006</p>
+        <h3>AI Arena</h3>
+        <p class="card-desc">A prototype for comparing AI models side by side — an exercise in laying out dense comparative data clearly.</p>
+        <p class="card-tags">JS · UI Prototyping</p>
+      </article>
+    </div>
+    <a class="github-link" href="https://github.com/weian" target="_blank" rel="noopener">Full archive on GitHub ↗</a>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="section-head"><span class="tag">004</span><h2>Contact</h2></div>
+    <p class="colophon-line">Open to front-end and UI/UX opportunities in Phnom Penh and remote.</p>
+    <div class="contact-links">
+      <a href="mailto:your.email@example.com">Email</a>
+      <a href="https://github.com/weian" target="_blank" rel="noopener">GitHub</a>
+      <a href="#">Telegram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>Printed digitally in Phnom Penh, Cambodia. © 2026 Wei An.</p>
+</footer>
+
+<script>
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+</script>
+
+</body>
+</html>
